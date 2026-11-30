@@ -30,7 +30,6 @@ export default function Shipping() {
           />
           <Flex direction="column" align="start" gap="xs">
             <Text variant="body">Entrega</Text>
-            <Text variant="label">5-7 Dias Úteis</Text>
           </Flex>
         </Flex>
         <Text variant="body" classname="whitespace-nowrap text-neutral-500">

@@ -12,7 +12,7 @@ export default function ContactPage() {
       subtitle="Dúvidas, sugestões ou problemas com seu pedido? Estamos por aqui."
     >
       <Text variant="body">
-        <strong>E-mail:</strong> contato@hygg.com.br
+        <strong>E-mail:</strong> contato@tougestore.com.br
       </Text>
       <Text variant="body">
         <strong>WhatsApp:</strong> (11) 90000-0000

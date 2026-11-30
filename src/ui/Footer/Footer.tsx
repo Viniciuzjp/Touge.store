@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Text } from "@/components/text/Text";
 import { Container, Grid, Stack } from "@av-digital/components";
+import TrustBadges from "./TrustBadges";
 
 export default function Footer() {
   return (
@@ -136,7 +137,9 @@ export default function Footer() {
             </Stack>
           </Grid>
 
-          <div className="border-t border-gray-300 mt-12 pt-8 text-center">
+          <TrustBadges />
+
+          <div className="border-t border-gray-300 mt-8 pt-8 text-center">
             <Text variant="bodySm">
               © {new Date().getFullYear()} Touge. todos os direitos são
               unicamente e exclusivamente reservados por WebTouge Inc. Todos os

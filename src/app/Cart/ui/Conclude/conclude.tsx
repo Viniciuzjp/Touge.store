@@ -12,7 +12,6 @@ export default function CartProduct() {
   const { cart, total, handleDeleteProduct } = useCart();
   const [loading, setLoading] = useState(false);
 
-  // Ao voltar do checkout, o navegador restaura a página do cache com o botão travado.
   useEffect(() => {
     const reset = (e: PageTransitionEvent) => e.persisted && setLoading(false);
     window.addEventListener("pageshow", reset);
@@ -65,7 +64,6 @@ export default function CartProduct() {
       const data = await response.json();
 
       if (data.checkoutUrl) {
-        // Mantém o botão desativado enquanto o navegador sai da página.
         window.location.href = data.checkoutUrl;
       } else {
         console.error("checkoutUrl não retornado pela API", data);
@@ -88,7 +86,7 @@ export default function CartProduct() {
         </Text>
       </Flex>
       <Button onClick={HandleCheckout} disabled={loading} className="w-full">
-        <Text variant="bodyLg">{loading ? "Redirecionando..." : "Finalizar Compra"}</Text>
+        <Text variant="bodyLg" classname="text-white">{loading ? "Redirecionando..." : "Finalizar Compra"}</Text>
       </Button>
     </Flex>
   );

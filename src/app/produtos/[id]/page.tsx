@@ -153,17 +153,19 @@ export default function ProductPage() {
                   <Flex
                     align="center"
                     justify="center"
-                    className="min-w-0 flex-1 overflow-hidden"
+                    className="min-w-0 flex-1 "
                   >
                     {currentImage && (
+                      <div className="relative max-sm:aspect-auto aspect-[7/10]">
                       <Image
                         src={currentImage.src}
                         alt={currentImage.altText || "Imagem do produto"}
                         width={700}
                         height={700}
                         sizes="(max-width: 1024px) calc(100vw - 5rem), 60vw"
-                        className="block h-auto w-full max-w-full object-contain"
+                        className="max-md:h-auto h-full w-full max-w-full object-cover"
                       />
+                      </div>
                     )}
                   </Flex>
                 </Flex>
