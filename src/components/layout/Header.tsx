@@ -39,11 +39,11 @@ export default function Header() {
               width={1828}
               height={860}
               priority
-              className="h-10 w-auto"
+              className="h-8 w-auto"
             />
           </Link>
 
-          <Flex justify="between" align="center" gap="sm">
+          <Flex justify="between" align="center" gap="xs">
             <Link
               href="/products"
               className="text-sm font-medium text-gray-600 hover:text-black transition-colors"
@@ -56,9 +56,6 @@ export default function Header() {
           </Flex>
 
           <Flex justify="center" align="center" gap="sm">
-            <Link href="/wishlist" className="hidden">
-              <Heart className="h-5 w-5 text-gray-700" />
-            </Link>
             <Link
               href="/Cart"
               aria-label={`Carrinho (${itemCount} itens)`}

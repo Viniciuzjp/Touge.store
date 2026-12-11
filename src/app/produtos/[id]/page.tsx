@@ -42,6 +42,31 @@ export default function ProductPage() {
     setZoom((prev) => ({ ...prev, active: false }));
   }
 
+  // Miniaturas: em telas menores, as que não cabem na altura da imagem
+  // principal vão para uma linha horizontal abaixo dela.
+  const THUMB_SIZE = 64; // w-16
+  const THUMB_GAP = 12; // gap-3
+  const [mainImageEl, setMainImageEl] = useState<HTMLDivElement | null>(null);
+  const [mainImageHeight, setMainImageHeight] = useState(0);
+  const [isSmallScreen, setIsSmallScreen] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const update = () => setIsSmallScreen(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (!mainImageEl) return;
+    const observer = new ResizeObserver(([entry]) => {
+      setMainImageHeight(entry.contentRect.height);
+    });
+    observer.observe(mainImageEl);
+    return () => observer.disconnect();
+  }, [mainImageEl]);
+
   useEffect(() => {
     if (!id) {
       setError("ID do produto não fornecido");
@@ -127,7 +152,37 @@ export default function ProductPage() {
   }
 
   const currentImage = product?.images[currentImageIndex];
-  console.log(product?.images.length)
+
+  const allThumbs = (product?.images ?? []).map((img, index) => ({ img, index }));
+  const maxVerticalThumbs =
+    isSmallScreen && mainImageHeight > 0
+      ? Math.max(1, Math.floor((mainImageHeight + THUMB_GAP) / (THUMB_SIZE + THUMB_GAP)))
+      : allThumbs.length;
+  const verticalThumbs = allThumbs.slice(0, maxVerticalThumbs);
+  const horizontalThumbs = allThumbs.slice(maxVerticalThumbs);
+
+  function renderThumb(img: Products["images"][number], index: number) {
+    return (
+      <button
+        key={img.src}
+        type="button"
+        onClick={() => setCurrentImageIndex(index)}
+        className={`relative aspect-square w-16 shrink-0 overflow-hidden rounded-md border ${
+          currentImageIndex === index
+            ? "border-neutral-900"
+            : "border-transparent hover:border-neutral-300"
+        }`}
+      >
+        <Image
+          src={img.src}
+          alt={img.altText || "Imagem do produto"}
+          fill
+          sizes="64px"
+          className="object-cover"
+        />
+      </button>
+    );
+  }
 
   return (
     <>
@@ -144,26 +199,7 @@ export default function ProductPage() {
                   className="w-full min-w-0 gap-4 lg:px-6"
                 >
                   <Stack classname="w-16 shrink-0 gap-3">
-                    {product?.images.map((img, index) => (
-                      <button
-                        key={img.src}
-                        type="button"
-                        onClick={() => setCurrentImageIndex(index)}
-                        className={`relative aspect-square w-16 shrink-0 overflow-hidden rounded-md border ${
-                          currentImageIndex === index
-                            ? "border-neutral-900"
-                            : "border-transparent hover:border-neutral-300"
-                        }`}
-                      >
-                        <Image
-                          src={img.src}
-                          alt={img.altText || "Imagem do produto"}
-                          fill
-                          sizes="64px"
-                          className="object-cover"
-                        />
-                      </button>
-                    ))}
+                    {verticalThumbs.map(({ img, index }) => renderThumb(img, index))}
                   </Stack>
 
                   <Flex
@@ -173,6 +209,7 @@ export default function ProductPage() {
                   >
                     {currentImage && (
                       <div
+                        ref={setMainImageEl}
                         className={`relative max-sm:aspect-auto aspect-[7/10] overflow-hidden ${
                           zoom.active ? "cursor-zoom-out" : "cursor-zoom-in"
                         }`}
@@ -196,6 +233,12 @@ export default function ProductPage() {
                     )}
                   </Flex>
                 </Flex>
+
+                {horizontalThumbs.length > 0 && (
+                  <div className="mt-3 flex gap-3 overflow-x-auto pb-1">
+                    {horizontalThumbs.map(({ img, index }) => renderThumb(img, index))}
+                  </div>
+                )}
               </div>
 
               <Stack classname="min-w-0 w-full" gap="lg">
