@@ -1,15 +1,15 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type PointerEvent } from "react";
 import Image from "next/image";
-import { useCart } from "@/app/Cart/ui/CartContext/Context";
-import Button from "@/components/button/Button";
-import { Products } from "@/ui/shopifyinterface/interface";
-import Suggestions from "@/components/suggestions/suggestions";
-import { Text } from "@/components/text/Text";
+import { useCart } from "@/context/CartContext";
+import Button from "@/components/ui/Button";
+import { Products } from "@/types/shopify";
+import Suggestions from "@/components/product/Suggestions";
+import { Text } from "@/components/ui/Text/Text";
 import { Container, Flex, Grid, Section, Stack } from "@av-digital/components";
-import { PorductSkelleton } from "../Skelleton/Skelleton";
+import { ProductDetailSkeleton } from "@/components/product/ProductDetailSkeleton";
 import { formatPrice } from "@/lib/currency";
 
 export default function ProductPage() {
@@ -22,6 +22,25 @@ export default function ProductPage() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>({});
   const [added, setAdded] = useState(false);
+  const [zoom, setZoom] = useState({ active: false, x: 50, y: 50 });
+
+  const ZOOM_SCALE = 2.5;
+
+  function handleZoomMove(e: PointerEvent<HTMLDivElement>) {
+    if (e.pointerType !== "mouse") return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    setZoom({
+      active: true,
+      x: Math.min(100, Math.max(0, x)),
+      y: Math.min(100, Math.max(0, y)),
+    });
+  }
+
+  function handleZoomLeave() {
+    setZoom((prev) => ({ ...prev, active: false }));
+  }
 
   useEffect(() => {
     if (!id) {
@@ -31,7 +50,6 @@ export default function ProductPage() {
 
     async function fetchProduct() {
       try {
-        // O id é um gid ("gid://shopify/Product/123"); garante que vire um único segmento.
         const productId = encodeURIComponent(decodeURIComponent(String(id)));
         const response = await fetch(`/api/products/${productId}`);
 
@@ -60,9 +78,6 @@ export default function ProductPage() {
     fetchProduct();
   }, [id]);
 
-  // Options with a single possible value (e.g. Shopify's synthetic "Title"
-  // option on single-variant products) aren't shown as a choice — there's
-  // nothing for the customer to pick.
   const selectableOptions = useMemo(
     () => product?.options.filter((opt) => opt.values.length > 1) ?? [],
     [product]
@@ -112,11 +127,12 @@ export default function ProductPage() {
   }
 
   const currentImage = product?.images[currentImageIndex];
+  console.log(product?.images.length)
 
   return (
     <>
       {loading ? (
-        <PorductSkelleton />
+        <ProductDetailSkeleton />
       ) : (
         <Container size="xl">
           <Section>
@@ -156,15 +172,26 @@ export default function ProductPage() {
                     className="min-w-0 flex-1 "
                   >
                     {currentImage && (
-                      <div className="relative max-sm:aspect-auto aspect-[7/10]">
-                      <Image
-                        src={currentImage.src}
-                        alt={currentImage.altText || "Imagem do produto"}
-                        width={700}
-                        height={700}
-                        sizes="(max-width: 1024px) calc(100vw - 5rem), 60vw"
-                        className="max-md:h-auto h-full w-full max-w-full object-cover"
-                      />
+                      <div
+                        className={`relative max-sm:aspect-auto aspect-[7/10] overflow-hidden ${
+                          zoom.active ? "cursor-zoom-out" : "cursor-zoom-in"
+                        }`}
+                        onPointerEnter={handleZoomMove}
+                        onPointerMove={handleZoomMove}
+                        onPointerLeave={handleZoomLeave}
+                      >
+                        <Image
+                          src={currentImage.src}
+                          alt={currentImage.altText || "Imagem do produto"}
+                          width={700}
+                          height={700}
+                          sizes="(max-width: 1024px) calc(100vw - 5rem), 60vw"
+                          className="max-md:h-auto h-full w-full max-w-full object-cover transition-transform duration-200 ease-out will-change-transform"
+                          style={{
+                            transformOrigin: `${zoom.x}% ${zoom.y}%`,
+                            transform: zoom.active ? `scale(${ZOOM_SCALE})` : "scale(1)",
+                          }}
+                        />
                       </div>
                     )}
                   </Flex>

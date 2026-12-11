@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Header from "@/ui/Header/Header";
+import Header from "@/components/layout/Header";
 import "./globals.css";
 import "@av-digital/components/styles";
-import Footer from "@/ui/Footer/Footer";
+import Footer from "@/components/layout/Footer/Footer";
 import { Inter, Roboto_Condensed } from "next/font/google";
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
@@ -18,7 +18,7 @@ const robotoCondensed = Roboto_Condensed({
 });
 
 import Script from "next/script";
-import { CartProvider } from "@/app/Cart/ui/CartContext/Context";
+import { CartProvider } from "@/context/CartContext";
 
 export const metadata: Metadata = {
   title: "Touge",

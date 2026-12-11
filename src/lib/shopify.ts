@@ -182,7 +182,7 @@ export async function getProductById(
           query getProduct($id: ID!) {
             product(id: $id) {
               id handle title descriptionHtml
-              images(first: 5) { edges { node { src altText width height } } }
+              images(first: 50) { edges { node { src altText width height } } }
               options { name values }
               variants(first: 100) {
                 edges { node { id title price { amount currencyCode } availableForSale selectedOptions { name value } } }

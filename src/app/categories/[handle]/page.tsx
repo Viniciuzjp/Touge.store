@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Container, Section, Stack } from "@av-digital/components";
-import { Text } from "@/components/text/Text";
-import { ProductGrid } from "@/design-system/layout/Productgrid";
-import ProductCard from "@/design-system/layout/ProductCard";
+import { Text } from "@/components/ui/Text/Text";
+import { ProductGrid } from "@/components/product/ProductGrid";
+import ProductCard from "@/components/product/ProductCard";
 import { getCollectionByHandle } from "@/lib/shopify";
 
 const FALLBACK_LABELS: Record<string, string> = {
@@ -52,7 +52,7 @@ export default async function CategoryPage({
           </Stack>
 
           {products.length > 0 && (
-            <ProductGrid className="gap-x-8 gap-y-14">
+            <ProductGrid gap="lg">
               {products.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

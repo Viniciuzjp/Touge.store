@@ -22,7 +22,7 @@ export async function GET(
                 handle
                 title
                 descriptionHtml
-                images(first: 5) {
+                images(first: 50) {
                   edges { node { src altText width height } }
                 }
                 options {

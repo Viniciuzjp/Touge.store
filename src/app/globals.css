@@ -5,6 +5,7 @@
   --av-secondary-color: #f5f5f5;
 
   --av-primary-text-color: #f5f5f5;
+  --av-text-color: var(--av-primary-text-color); /* usado pelo Button da lib */
   --av-secondary-text-color: #242424;
   --av-font-family: 'Roboto', sans-serif;
   --av-font-bold: bold;

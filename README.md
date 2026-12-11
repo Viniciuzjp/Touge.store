@@ -116,21 +116,34 @@ Algumas funcionalidades do front dependem de configuração feita diretamente no
 
 ```
 src/
-├── app/                  # Rotas (App Router)
-│   ├── api/              # Route Handlers: checkout, newsletter, products/[id]
-│   ├── Cart/              # Página e lógica do carrinho (Context + localStorage)
-│   ├── categories/[handle] # Páginas de categoria (Coleções da Shopify)
-│   ├── produtos/[id]      # PDP
-│   └── ...                # Páginas estáticas (sobre, termos, FAQ, etc.)
-├── ui/
-│   ├── Header/, Footer/   # Layout global
-│   └── Main/              # Seções da home (Hero, Ofertas, Categorias, Lançamentos, VideoBanner...)
-├── components/             # Componentes reutilizáveis (botão, dropdown, cards...)
-├── design-system/          # Tokens de tipografia e layout
-└── lib/
-    ├── shopify.ts          # Client da Storefront API (produtos, coleções)
-    └── currency.ts          # Formatação de preço
+├── app/                     # Só rotas (App Router): page.tsx, layout.tsx, route.ts
+│   ├── api/                 # Route Handlers: checkout, newsletter, products/[id]
+│   ├── Cart/                # Página do carrinho
+│   ├── categories/[handle]/ # Páginas de categoria (Coleções da Shopify)
+│   ├── produtos/[id]/       # Página do produto (PDP)
+│   └── ...                  # Páginas estáticas (sobre, termos, FAQ, etc.)
+├── components/
+│   ├── ui/                  # Só o que a @av-digital não cobre: Button (wrapper da lib), Input, Text, Dropdown, Skeleton
+│   ├── layout/              # Header, Footer e StaticPage
+│   │   └── Footer/          # Footer + PaymentMethods (bandeiras Appmax) + SecurityBadges
+│   ├── product/             # ProductCard, ProductGrid, Suggestions e skeletons de produto
+│   ├── home/                # Seções da home: Hero, Category, Offers, Release, VideoBanner, Info, Newsletter
+│   └── cart/                # Partes do carrinho: CartItems, CartShipping, CartSummary
+├── context/
+│   └── CartContext.tsx      # Estado do carrinho (Context + localStorage)
+├── types/
+│   └── shopify.ts           # Tipos dos produtos da Shopify
+├── design-system/tokens/    # Tokens de tipografia, cores e espaçamento
+└── lib/                     # Lógica sem interface
+    ├── shopify.ts           # Client da Storefront API (produtos, coleções)
+    ├── cart.ts, checkout.ts # Regras do carrinho e validação do checkout (com testes)
+    ├── currency.ts          # Formatação de preço
+    └── site.ts              # URL, nome e descrição do site
 ```
+
+**Componentes base:** use primeiro a `@av-digital/components` (Container, Section, Stack, Grid, Flex, Card, Button...). Só crie um componente em `components/ui` quando a lib não atender, e explique o motivo no topo do arquivo.
+
+**Onde colocar um arquivo novo:** rota → `app/`; componente usado em várias páginas → `components/ui` ou `components/layout`; componente de um assunto (produto, carrinho, home) → a pasta desse assunto; estado global → `context/`; tipo compartilhado → `types/`; lógica sem JSX → `lib/`.
 
 ## Scripts
 

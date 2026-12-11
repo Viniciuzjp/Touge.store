@@ -1,13 +1,14 @@
-import Cat from "@/ui/Main/Category/Category";
-import Hero from "@/ui/Main/Hero/Hero";
-import Info from "@/ui/Main/Info/Info";
-import Offer from "@/ui/Main/Offer/Offers";
-import ProductsSkeleton from "@/design-system/layout/ProductsSkeleton";
-import Releases from "@/ui/Main/Release/Release";
-import Send from "@/ui/Main/Send/Send";
-import VideoBanner from "@/ui/Main/VideoBanner/VideoBanner";
+import Category from "@/components/home/Category";
+import Hero from "@/components/home/Hero";
+import Info from "@/components/home/Info";
+import Offer from "@/components/home/Offers";
+import ProductsSkeleton from "@/components/product/ProductsSkeleton";
+import Releases from "@/components/home/Release";
+import Newsletter from "@/components/home/Newsletter";
+import VideoBanner from "@/components/home/VideoBanner";
 import { Suspense } from "react";
 import { Container } from "@av-digital/components";
+import Pilots from "@/components/home/Pilots";
 
 export default function Home() {
   return (
@@ -24,13 +25,14 @@ export default function Home() {
         </Suspense>
 
         <Container size="xl">
-          <Cat />
+          <Category />
         </Container>
         <Suspense fallback={<ProductsSkeleton />}>
           <Releases />
         </Suspense>
+        <Pilots />
         <VideoBanner />
-        <Send />
+        <Newsletter />
       </main>
     </>
   );

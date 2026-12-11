@@ -2,20 +2,18 @@
 
 import { useEffect, useMemo, useState } from "react";
 
-import Button from "@/components/button/Button";
-import InputForm from "@/components/Input/InputForm";
+import Button from "@/components/ui/Button";
+import InputForm from "@/components/ui/Input/InputForm";
 
-import { Container } from "@/design-system/layout/Container";
-import { ProductGrid } from "@/design-system/layout/Productgrid";
-import ProductCard from "@/design-system/layout/ProductCard";
-import { Skeleton } from "@/design-system/layout/Skeleton";
-import { Stack } from "@/design-system/layout/Stack";
+import { ProductGrid } from "@/components/product/ProductGrid";
+import ProductCard from "@/components/product/ProductCard";
+import { Skeleton } from "@/components/ui/Skeleton";
 
-import { Text } from "@/components/text/Text";
-import { Section } from "@av-digital/components";
+import { Text } from "@/components/ui/Text/Text";
+import { Container, Section, Stack } from "@av-digital/components";
 
 import { getProducts } from "@/lib/shopify";
-import type { Products } from "@/ui/shopifyinterface/interface";
+import type { Products } from "@/types/shopify";
 
 type SortOption = "featured" | "price-asc" | "price-desc";
 
@@ -74,12 +72,12 @@ export default function Products() {
   }, [products, search, sort]);
 
   return (
-    <Container>
+    <Container size="xl">
       <Section>
-        <Stack spacing="xl">
+        <Stack gap="lg">
 
           <div className="flex w-full items-end justify-between border-b border-neutral-200 pb-6">
-            <Stack spacing="xs">
+            <Stack gap="sm">
               <Text variant="h1">Produtos</Text>
 
               <Text variant="body" classname="text-neutral-500">
@@ -87,26 +85,31 @@ export default function Products() {
               </Text>
             </Stack>
 
-            <Button
-              className="xl:hidden"
-              onClick={() => setFiltersOpen(!filtersOpen)}
-            >
-              Filtros
-            </Button>
+            {/* xl:hidden fica no wrapper: o CSS da lib (display:flex) vence as classes do Tailwind no próprio Button */}
+            <div className="xl:hidden">
+              <Button
+                aria-expanded={filtersOpen}
+                aria-controls="product-filters"
+                onClick={() => setFiltersOpen((open) => !open)}
+              >
+                {filtersOpen ? "Fechar filtros" : "Filtros"}
+              </Button>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 xl:grid-cols-[280px_1fr] gap-12">
 
             <aside
+              id="product-filters"
               className={`
                 ${filtersOpen ? "block" : "hidden"}
                 xl:block
               `}
             >
-              <Stack spacing="lg" className="sticky top-28">
+              <Stack gap="lg" classname="sticky top-28">
                 <Text variant="h3">Filtros</Text>
 
-                <Stack spacing="xs">
+                <Stack gap="sm">
                   <Text variant="label">Buscar</Text>
 
                   <InputForm
@@ -119,7 +122,7 @@ export default function Products() {
 
                 <hr className="border-neutral-200" />
 
-                <Stack spacing="sm">
+                <Stack gap="sm">
                   <Text variant="label">Ordenar</Text>
 
                   <label className="flex items-center gap-3 cursor-pointer">
@@ -165,10 +168,10 @@ export default function Products() {
               </Stack>
             </aside>
 
-            <ProductGrid className="gap-x-8 gap-y-14">
+            <ProductGrid gap="lg">
               {loading
                 ? Array.from({ length: 8 }).map((_, index) => (
-                    <Stack key={index} spacing="sm">
+                    <Stack key={index} gap="sm">
                       <Skeleton className="aspect-[4/5]" />
 
                       <Skeleton className="h-5 w-3/4" />

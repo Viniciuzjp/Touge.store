@@ -1,5 +1,5 @@
-import StaticPage from "@/components/static-page/StaticPage";
-import { Text } from "@/components/text/Text";
+import StaticPage from "@/components/layout/StaticPage";
+import { Text } from "@/components/ui/Text/Text";
 
 export const metadata = {
   title: "Contato | Touge",
@@ -12,10 +12,10 @@ export default function ContactPage() {
       subtitle="Dúvidas, sugestões ou problemas com seu pedido? Estamos por aqui."
     >
       <Text variant="body">
-        <strong>E-mail:</strong> contato@tougestore.com.br
+        <strong>E-mail:</strong> tougeclub.store@gmail.com
       </Text>
       <Text variant="body">
-        <strong>WhatsApp:</strong> (11) 90000-0000
+        <strong>WhatsApp:</strong> (11) 93031-7477
       </Text>
       <Text variant="body">
         <strong>Horário de atendimento:</strong> Segunda a sexta, das 9h às

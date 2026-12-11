@@ -1,5 +1,5 @@
-import StaticPage from "@/components/static-page/StaticPage";
-import { Text } from "@/components/text/Text";
+import StaticPage from "@/components/layout/StaticPage";
+import { Text } from "@/components/ui/Text/Text";
 
 export const metadata = {
   title: "Trocas e Devoluções | Touge",
